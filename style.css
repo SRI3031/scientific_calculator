@@ -1,0 +1,267 @@
+/* Custom Font for Digital Display */
+.font-orbitron {
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Digital Display Glow */
+#display {
+    letter-spacing: 1.5px;
+}
+
+/* Deeper inner shadow for the display */
+.shadow-inner-lg {
+    box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* === Calculator Container Glowing Border Animation === */
+#calculator-container {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+#calculator-container::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    right: -6px;
+    bottom: -6px;
+    /* Base gradient for light mode, less intense */
+    background: linear-gradient(45deg, #a8c0ea, #99c0d1, #a7d9e4, #b4f1b4, #e0f8b4, #f8e9b4, #f8c9b4);
+    background-size: 400% 400%;
+    border-radius: 1.5rem;
+    z-index: -1;
+    filter: blur(12px);
+    opacity: 0.8;
+    animation: gradient-animation 15s ease infinite;
+}
+
+/* Dark mode specific for the lightning effect */
+html.dark #calculator-container::before {
+    /* Updated gradient for a more 'electric' feel in dark mode */
+    background: linear-gradient(45deg, #8A2BE2, #4f46e5, #1d4ed8, #06b6d4, #14b8a6, #22c55e, #eab308); /* Purple, Indigo, Blue, Cyan, Teal, Green, Yellow */
+    filter: blur(16px);
+    opacity: 0.9;
+    animation: gradient-animation 20s linear infinite;
+}
+
+@keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+/* === End Calculator Container Glowing Border Animation === */
+
+
+/* === Button Styles (Round, Digital Look, Light/Dark Mode) === */
+
+.calculator-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50%;
+    cursor: pointer;
+    outline: none;
+    border: 1px solid;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Active state for a pressed button */
+.calculator-button:active {
+    transform: scale(0.92) translateY(1px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* Special styling for wide buttons (AC, 0, Equals) to make them pill-shaped */
+.calculator-button.col-span-2 {
+    width: unset;
+    grid-column: span 2 / span 2;
+    border-radius: 9999px;
+    padding: 0 1rem;
+}
+.calculator-button.col-span-4 {
+    width: unset;
+    grid-column: span 4 / span 4;
+    border-radius: 9999px;
+    padding: 0 1rem;
+}
+
+
+/* === Light Mode Styles === */
+html:not(.dark) #display {
+    text-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+    color: #374151;
+    background-color: #f0f0f0;
+    border-color: #d0d0d0;
+}
+
+html:not(.dark) .calculator-button {
+    background-color: #e0e0e0;
+    color: #374151;
+    border-color: #c4c4c4;
+    text-shadow: none;
+}
+html:not(.dark) .calculator-button:hover {
+    background-color: #d0d0d0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transform: translateY(-1px);
+}
+
+/* Light Mode: Control Buttons (AC, DEL) */
+html:not(.dark) .control-button {
+    color: #dc2626;
+}
+html:not(.dark) .control-button:hover {
+    background-color: #fee2e2;
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+}
+
+/* Light Mode: Operator Buttons */
+html:not(.dark) .operator-button {
+    color: #ea580c;
+}
+html:not(.dark) .operator-button:hover {
+    background-color: #ffedd5;
+    box-shadow: 0 4px 10px rgba(249, 115, 22, 0.3);
+}
+
+/* Light Mode: Function Buttons (sin, cos, tan, log, ln, sqrt) */
+html:not(.dark) .function-button {
+    color: #1d4ed8;
+    font-size: 0.9rem;
+}
+html:not(.dark) .function-button:hover {
+    background-color: #e0effc;
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+}
+
+/* Light Mode: Constant Buttons (PI, e) */
+html:not(.dark) .constant-button {
+    color: #059669; /* Green text for light mode */
+    font-size: 0.9rem;
+}
+html:not(.dark) .constant-button:hover {
+    background-color: #dcfce7;
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+}
+
+/* Light Mode: Equals Button */
+html:not(.dark) .equals-button {
+    background-color: #7e22ce; /* Distinct Purple for light mode */
+    color: white;
+    font-size: 1.8rem;
+}
+html:not(.dark) .equals-button:hover {
+    background-color: #6b21a8; /* Darker purple hover */
+    box-shadow: 0 4px 10px rgba(126, 34, 206, 0.3);
+}
+
+
+/* === Dark Mode Styles === */
+html.dark #display {
+    text-shadow: 0 0 8px rgba(132, 204, 22, 0.8), 0 0 15px rgba(132, 204, 22, 0.5);
+    color: #a3e635;
+    background-color: #0d0d0d;
+    border-color: #262626;
+}
+
+html.dark .calculator-button {
+    background-color: #1a1a1a;
+    color: #e5e7eb;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+html.dark .calculator-button:hover {
+    background-color: #333333;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6);
+    transform: translateY(-1px);
+}
+
+/* Dark Mode: Digital Text Glow for Numbers and Decimal */
+html.dark .number-button,
+html.dark .decimal-button {
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.2);
+}
+html.dark .number-button:hover,
+html.dark .decimal-button:hover {
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+}
+
+/* Dark Mode: Control Buttons (AC, DEL) - Red glowing text */
+html.dark .control-button {
+    text-shadow: 0 0 6px rgba(239, 68, 68, 0.6);
+    color: #ef4444;
+}
+html.dark .control-button:hover {
+    box-shadow: 0 6px 15px rgba(239, 68, 68, 0.3);
+    text-shadow: 0 0 10px rgba(239, 68, 68, 0.8), 0 0 15px rgba(239, 68, 68, 0.5);
+}
+
+/* Dark Mode: Operator Buttons - Orange glowing text */
+html.dark .operator-button {
+    text-shadow: 0 0 6px rgba(249, 115, 22, 0.6);
+    color: #f97316;
+}
+html.dark .operator-button:hover {
+    box-shadow: 0 6px 15px rgba(249, 115, 22, 0.3);
+    text-shadow: 0 0 10px rgba(249, 115, 22, 0.8), 0 0 15px rgba(249, 115, 22, 0.5);
+}
+
+/* Dark Mode: Function Buttons (sin, cos, tan, log, ln, sqrt) - Blue glowing text */
+html.dark .function-button {
+    text-shadow: 0 0 6px rgba(59, 130, 246, 0.6);
+    color: #3b82f6;
+    font-size: 0.9rem;
+}
+html.dark .function-button:hover {
+    box-shadow: 0 6px 15px rgba(59, 130, 246, 0.3);
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.8), 0 0 15px rgba(59, 130, 246, 0.5);
+}
+
+/* Dark Mode: Constant Buttons (PI, e) - Now a distinct CYan/Teal glowing text */
+html.dark .constant-button {
+    text-shadow: 0 0 6px rgba(45, 212, 191, 0.6); /* Teal glow */
+    color: #2dd4bf; /* Bright Teal text */
+    font-size: 0.9rem;
+}
+html.dark .constant-button:hover {
+    box-shadow: 0 6px 15px rgba(45, 212, 191, 0.3);
+    text-shadow: 0 0 10px rgba(45, 212, 191, 0.8), 0 0 15px rgba(45, 212, 191, 0.5);
+}
+
+/* Dark Mode: Equals Button - Solid Purple with matching glow */
+html.dark .equals-button {
+    background-color: #9a328e; /* Solid, strong Purple */
+    color: white; /* White text for contrast */
+    text-shadow: 0 0 6px rgba(126, 34, 206, 0.6); /* Purple glow */
+    font-size: 1.8rem;
+}
+html.dark .equals-button:hover {
+    background-color: #760bcd98; /* Darker purple on hover */
+    box-shadow: 0 6px 15px rgba(126, 34, 206, 0.3);
+    text-shadow: 0 0 10px rgba(126, 34, 206, 0.8), 0 0 15px rgba(126, 34, 206, 0.5);
+}
+
+/* Icon sizing within buttons */
+.calculator-button i {
+    margin-right: 0.15rem;
+    font-size: 1rem;
+}
+.calculator-button.operator-button i,
+.calculator-button.equals-button i,
+.calculator-button.function-button i {
+    margin-right: 0;
+}
+.function-button .fa-square-root-alt {
+    font-size: 1.25rem;
+}
+.constant-button .fa-pi {
+    font-size: 1.1rem;
+}

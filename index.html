@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Scientific Calculator</title>
+
+    <!-- Google Font: Orbitron for Digital Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    animation: {
+                        fadeIn: 'fadeIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gray-100 dark:bg-gray-950 text-gray-900 dark:text-white transition-all duration-500 p-4 overflow-hidden">
+
+    <div id="calculator-container" class="relative bg-white dark:bg-black rounded-3xl shadow-2xl p-4 w-full max-w-sm animate-fadeIn
+               transition-colors duration-500 ease-in-out">
+        
+        <!-- Theme Toggle -->
+        <div class="flex justify-end mb-3">
+            <button id="theme-toggle" class="p-1.5 rounded-full bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-black">
+                <i class="fas fa-moon text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Calculator Display -->
+        <div class="mb-4">
+            <input type="text" id="display"
+                   class="w-full text-right bg-gray-900 dark:bg-gray-950 text-lime-400 text-4xl font-light p-3 rounded-lg outline-none
+                          border-2 border-gray-700 dark:border-gray-800 shadow-inner-lg
+                          focus:border-blue-500 transition-colors duration-300 font-orbitron"
+                   value="0" readonly>
+        </div>
+
+        <!-- Calculator Buttons Grid (4 columns) -->
+        <div class="calculator-grid grid grid-cols-4 gap-2">
+            <!-- Row 1: Scientific Functions & Controls -->
+            <button class="calculator-button function-button" data-action="function" data-value="sin">sin</button>
+            <button class="calculator-button function-button" data-action="function" data-value="cos">cos</button>
+            <button class="calculator-button function-button" data-action="function" data-value="tan">tan</button>
+            <button class="calculator-button control-button" data-action="clear"><i class="fas fa-eraser"></i> AC</button>
+            
+            <!-- Row 2: Scientific Functions & Controls -->
+            <button class="calculator-button function-button" data-action="function" data-value="log">log</button>
+            <button class="calculator-button function-button" data-action="function" data-value="ln">ln</button>
+            <button class="calculator-button function-button" data-action="function" data-value="sqrt"><i class="fas fa-square-root-alt"></i></button>
+            <button class="calculator-button control-button" data-action="delete"><i class="fas fa-backspace"></i> DEL</button>
+
+            <!-- Row 3: Constants & Power -->
+            <button class="calculator-button constant-button" data-action="constant" data-value="PI">π<i class="fas fa-pi"></i></button>
+            <button class="calculator-button constant-button" data-action="constant" data-value="E">e</button>
+            <button class="calculator-button operator-button" data-action="operator" data-value="^"><i class="fas fa-caret-up"></i></button>
+            <button class="calculator-button operator-button" data-action="operator" data-value="%"><i class="fas fa-percent"></i></button>
+
+            <!-- Row 4: Numbers & Basic Operators -->
+            <button class="calculator-button number-button" data-action="number" data-value="7">7</button>
+            <button class="calculator-button number-button" data-action="number" data-value="8">8</button>
+            <button class="calculator-button number-button" data-action="number" data-value="9">9</button>
+            <button class="calculator-button operator-button" data-action="operator" data-value="/"><i class="fas fa-divide"></i></button>
+
+            <!-- Row 5: Numbers & Basic Operators -->
+            <button class="calculator-button number-button" data-action="number" data-value="4">4</button>
+            <button class="calculator-button number-button" data-action="number" data-value="5">5</button>
+            <button class="calculator-button number-button" data-action="number" data-value="6">6</button>
+            <button class="calculator-button operator-button" data-action="operator" data-value="*"><i class="fas fa-xmark"></i></button>
+
+            <!-- Row 6: Numbers & Basic Operators -->
+            <button class="calculator-button number-button" data-action="number" data-value="1">1</button>
+            <button class="calculator-button number-button" data-action="number" data-value="2">2</button>
+            <button class="calculator-button number-button" data-action="number" data-value="3">3</button>
+            <button class="calculator-button operator-button" data-action="operator" data-value="-"><i class="fas fa-minus"></i></button>
+
+            <!-- Row 7: Last Numbers, Decimal, Plus -->
+            <button class="calculator-button number-button col-span-2" data-action="number" data-value="0">0</button>
+            <button class="calculator-button number-button" data-action="decimal" data-value=".">.</button>
+            <button class="calculator-button operator-button" data-action="operator" data-value="+"><i class="fas fa-plus"></i></button>
+            
+            <!-- Row 8: Equals Button - Spans full width for prominence -->
+            <button class="calculator-button equals-button col-span-4" data-action="equals"><i class="fas fa-equals"></i></button>
+        </div>
+    </div>
+
+    <!-- Link to our JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
